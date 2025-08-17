@@ -7,6 +7,32 @@
     <title>Library</title>
 </head>
 <body>
+    <form action = '#' method = 'get'>
+        <div>
+            <label for = "title">Title</label>
+            <input type = "text" id = "title">
+        </div>
+        <div>
+            <label for = "author">Author</label>
+            <input type = "text" id = "author">
+        </div>
+        <div>
+            <label for = "pages">Pages</label>
+            <input type = "number" id = "pages">
+        </div>
+        <div>
+            <fieldset>
+                <legend>Have you read this book?</legend>
+                <label>
+                    <input type = "radio" name = "read" value = "yes"> Yes
+                </label>
+                <label>
+                    <input type = "radio" name = "read" value = "no"> No
+                </label>
+            </fieldset>
+        </div>
+        <button type = "submit">Submit</button>
+    </form>
     <table>
         <thead>
             <tr>

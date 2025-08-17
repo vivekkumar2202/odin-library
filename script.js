@@ -30,8 +30,3 @@ function display() {
     } 
 }
 
-addBookToLibrary('dskfnks', 'sjfks', 88, "yes");
-
-display()
-
-console.log(myLibrary[0].id)
