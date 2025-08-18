@@ -1,5 +1,6 @@
-const myLibrary = [];
-let addBook = document.querySelector("#new");  
+let myLibrary = [];
+let addBook = document.querySelector("#new");
+let counter = 0;  
 
 function Book(title, author, pages, read) {
     this.id = crypto.randomUUID();
@@ -24,14 +25,33 @@ function display() {
      
     for (const book of myLibrary) {
         let row = document.createElement("tr");
+        row.setAttribute("data-bid", book["id"]);
+
         for (const item in book) {
-            let cell = document.createElement("td");
-            cell.textContent = book[item];
-            row.appendChild(cell);
+            if (item !== "id"){
+                let cell = document.createElement("td");
+                cell.textContent = book[item];
+                row.appendChild(cell);
+            }
         }
 
+        let cell = document.createElement("td");
+        let button = document.createElement("button");
+
+        row.appendChild(cell);
+        cell.appendChild(button);
+        button.textContent = "Delete";
+
+        button.addEventListener("click", e => {
+            let btn = e.target;
+            let row = btn.parentElement.parentElement;
+            bookId = row.dataset.bid;
+            myLibrary = myLibrary.filter(item => item["id"] !== bookId);
+            row.remove();
+        })
+
         table_body.appendChild(row);
-    } 
+    }
 }
 
 addBook.addEventListener("click", addNewBook);

@@ -2,6 +2,17 @@ body {
     display: flex;
     flex-direction: row;
 }
+table {
+    border-collapse: collapse;
+}
+
+tr, th, td {
+    border: 1px solid black;
+}
+
+th :last-child {
+    border: none;
+}
 
 fieldset {
     border: none;
