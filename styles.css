@@ -12,3 +12,7 @@ fieldset {
 legend {
     padding: 0;
 }
+
+.hidden {
+    visibility: hidden;
+}
