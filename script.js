@@ -1,6 +1,5 @@
 let myLibrary = [];
 let addBook = document.querySelector("#new");
-let counter = 0;  
 
 function Book(title, author, pages, read) {
     this.id = crypto.randomUUID();
@@ -8,6 +7,15 @@ function Book(title, author, pages, read) {
     this.author = author;
     this.pages = pages;
     this.read = read;
+}
+
+Book.prototype.changeReadStatus = function () {
+    if (this.read === "yes"){
+        this.read = "no";
+    }
+    else {
+        this.read = "yes";
+    }
 }
 
 function addBookToLibrary(title, author, pages, read) {
@@ -28,9 +36,18 @@ function display() {
         row.setAttribute("data-bid", book["id"]);
 
         for (const item in book) {
-            if (item !== "id"){
+            if (item !== "id" && typeof book[item] !== "function") {
                 let cell = document.createElement("td");
                 cell.textContent = book[item];
+                if (item === "read") {
+                    let status = document.createElement("button");
+                    status.textContent = "Change Status";
+                    cell.appendChild(status);
+                    status.addEventListener("click", () => {
+                        book.changeReadStatus();
+                        display();
+                    })
+                }
                 row.appendChild(cell);
             }
         }
