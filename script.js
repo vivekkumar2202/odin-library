@@ -1,20 +1,22 @@
 let myLibrary = [];
 let addBook = document.querySelector("#new");
 
-function Book(title, author, pages, read) {
-    this.id = crypto.randomUUID();
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
-    this.read = read;
-}
-
-Book.prototype.changeReadStatus = function () {
-    if (this.read === "yes"){
-        this.read = "no";
+class Book {
+    constructor(title, author, pages, read) {
+        this.id = crypto.randomUUID();
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        this.read = read;
     }
-    else {
-        this.read = "yes";
+
+    changeReadStatus() {
+        if (this.read === "yes"){
+            this.read = "no";
+        }
+        else {
+            this.read = "yes";
+        }
     }
 }
 
