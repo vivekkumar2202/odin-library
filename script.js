@@ -1,5 +1,9 @@
 let myLibrary = [];
 let addBook = document.querySelector("#new");
+const title = document.querySelector("#title");
+const author = document.querySelector("#author");
+const pages = document.querySelector("#pages");
+const inputs = [title, author, pages];
 
 class Book {
     constructor(title, author, pages, read) {
@@ -77,13 +81,31 @@ addBook.addEventListener("click", addNewBook);
 
 function addNewBook () {
     let form = document.querySelector("form");
-    let submit = document.querySelector('button[type="submit"]');
     form.classList.remove("hidden");
-    submit.addEventListener("click", submitFun);
 }
 
+let submit = document.querySelector('button[type="submit"]');
+submit.addEventListener("click", submitFun);
+
 function submitFun(e) {
+    e.preventDefault();
+
     let form = document.querySelector("form");
+
+    inputs.forEach(input => {
+        if (input.validity.valueMissing) {
+            input.setCustomValidity(`${input.id} missing`);
+            return;
+        } else {
+            input.setCustomValidity("");
+        }
+    })
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
     let selected = document.querySelector('input[name="read"]:checked');
     if (selected) {
         addBookToLibrary(form.title.value, form.author.value, form.pages.value, selected.value);
@@ -91,5 +113,4 @@ function submitFun(e) {
     form.reset();
     form.classList.add("hidden");
     display();
-    e.preventDefault();
 }
